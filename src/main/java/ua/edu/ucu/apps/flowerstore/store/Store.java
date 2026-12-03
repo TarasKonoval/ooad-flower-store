@@ -1,15 +1,24 @@
 package ua.edu.ucu.apps.flowerstore.store;
 
+import java.util.ArrayList;
 import java.util.List;
 import ua.edu.ucu.apps.flowerstore.flower.Flower;
 
 public class Store {
+    private final List<Flower> flowers = new ArrayList<>();
 
     public void add(Flower flower) {
-        throw new UnsupportedOperationException("TODO");
+        if (flower == null) {
+            throw new IllegalArgumentException("flower must not be null");
+        }
+        flowers.add(flower);
     }
 
+    /** The flowers that match the specification (a null field in the spec matches anything). */
     public List<Flower> search(FlowerSpec spec) {
-        throw new UnsupportedOperationException("TODO");
+        if (spec == null) {
+            throw new IllegalArgumentException("spec must not be null");
+        }
+        return flowers.stream().filter(spec::matches).toList();
     }
 }
